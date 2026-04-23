@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsultasi Data — Jasa Olah Data Terpercaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a1628;
+    --deep: #0d1f3c;
+    --mid: #0f2d5e;
+    --teal: #0e5f8a;
+    --aqua: #1a9fc4;
+    --violet: #4c2882;
+    --purple: #6b3fa0;
+    --lavender: #9b72cf;
+    --pink-purple: #c084fc;
+    --glow: #7dd3fc;
+    --white: #f0f8ff;
+    --muted: #94b3cc;
+    --card-bg: rgba(13, 31, 60, 0.7);
+    --border: rgba(155, 114, 207, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ocean);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── MESH BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(76,40,130,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(14,95,138,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 60% 30%, rgba(107,63,160,0.2) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,22,40,0.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--aqua), var(--pink-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--teal));
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 6vw 80px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 700px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(107,63,160,0.25);
+    border: 1px solid rgba(155,114,207,0.4);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.82rem;
+    color: var(--lavender);
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+  .hero-badge span { width: 7px; height: 7px; background: var(--pink-purple); border-radius: 50%; animation: pulse 1.8s infinite; }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+
+  h1 .accent {
+    background: linear-gradient(135deg, var(--aqua) 0%, var(--pink-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), var(--aqua));
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(107,63,160,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(107,63,160,0.55); }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--lavender);
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: background 0.2s, border-color 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .btn-secondary:hover { background: rgba(155,114,207,0.12); border-color: var(--lavender); }
+
+  /* Floating stats */
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--aqua), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* hero right visual */
+  .hero-visual {
+    position: absolute;
+    right: 4vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(420px, 40vw);
+    aspect-ratio: 1;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+  .orb-1 { width: 100%; height: 100%; background: radial-gradient(circle, rgba(76,40,130,0.35) 0%, transparent 70%); animation: rotate 20s linear infinite; }
+  .orb-2 { width: 70%; height: 70%; background: radial-gradient(circle, rgba(14,95,138,0.4) 0%, transparent 70%); animation: rotate 14s linear infinite reverse; }
+  .orb-3 { width: 45%; height: 45%; background: radial-gradient(circle, rgba(26,159,196,0.5) 0%, transparent 70%); animation: pulse 3s ease-in-out infinite; }
+
+  .chart-mockup {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    background: rgba(13,31,60,0.6);
+    border: 1px solid rgba(155,114,207,0.25);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 80px;
+  }
+  .bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    animation: barGrow 1.5s ease both;
+  }
+  .bar:nth-child(1) { height: 40%; background: linear-gradient(to top, var(--violet), var(--lavender)); animation-delay: 0.1s; }
+  .bar:nth-child(2) { height: 70%; background: linear-gradient(to top, var(--teal), var(--aqua)); animation-delay: 0.2s; }
+  .bar:nth-child(3) { height: 55%; background: linear-gradient(to top, var(--violet), var(--pink-purple)); animation-delay: 0.3s; }
+  .bar:nth-child(4) { height: 85%; background: linear-gradient(to top, var(--teal), var(--glow)); animation-delay: 0.4s; }
+  .bar:nth-child(5) { height: 65%; background: linear-gradient(to top, var(--purple), var(--lavender)); animation-delay: 0.5s; }
+  .bar:nth-child(6) { height: 95%; background: linear-gradient(to top, var(--aqua), var(--glow)); animation-delay: 0.6s; }
+
+  .chart-line {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--aqua), transparent);
+  }
+
+  .chart-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SECTION COMMONS ── */
+  .section-pad { padding: 100px 6vw; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: rgba(13,31,60,0.4); }
+
+  .services-header { margin-bottom: 60px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, linear-gradient(90deg, var(--purple), var(--aqua)));
+    border-radius: 18px 18px 0 0;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: rgba(155,114,207,0.45); box-shadow: 0 16px 48px rgba(76,40,130,0.25); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    background: var(--icon-bg, rgba(76,40,130,0.3));
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .service-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .service-tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(26,159,196,0.12);
+    border: 1px solid rgba(26,159,196,0.25);
+    color: var(--aqua);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+
+  /* Software logos */
+  .software-row {
+    margin-top: 64px;
+    padding: 32px 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+  }
+  .software-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .software-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .sw-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--white);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .sw-pill:hover { background: rgba(155,114,207,0.15); border-color: var(--lavender); }
+  .sw-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ── HOW IT WORKS ── */
+  .steps-wrapper { max-width: 860px; margin: 60px auto 0; }
+
+  .step {
+    display: flex;
+    gap: 32px;
+    padding-bottom: 48px;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 52px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--purple), transparent);
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 0 20px rgba(107,63,160,0.5);
+    position: relative;
+    z-index: 2;
+  }
+
+  .step-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .free-badge {
+    background: linear-gradient(135deg, #f97316, #facc15);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.06em;
+  }
+
+  .step-body p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .step-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--aqua);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(26,159,196,0.4);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .step-cta:hover { color: var(--glow); border-color: var(--glow); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: rgba(13,31,60,0.4);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 64px;
+    align-items: center;
+    max-width: 960px;
+    margin: 60px auto 0;
+  }
+
+  .about-photo {
+    position: relative;
+  }
+
+  .photo-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--mid), var(--violet));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(10,22,40,0.6));
+  }
+
+  .photo-decor {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--lavender);
+    opacity: 0.4;
+  }
+
+  .about-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+  .about-badge {
+    background: rgba(107,63,160,0.2);
+    border: 1px solid rgba(155,114,207,0.3);
+    color: var(--lavender);
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .cert-row { display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+  .cert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cert-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(26,159,196,0.15);
+    font-size: 1.1rem;
+  }
+  .cert-info { font-size: 0.82rem; }
+  .cert-title { color: var(--white); font-weight: 600; }
+  .cert-issuer { color: var(--muted); font-weight: 300; }
+
+  /* ── TESTIMONIALS ── */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .testi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-card::before {
+    content: '"';
+    position: absolute;
+    top: 16px; right: 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    color: var(--purple);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .stars { color: #facc15; margin-bottom: 14px; font-size: 0.9rem; letter-spacing: 2px; }
+
+  .testi-text {
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 600; font-size: 0.9rem; }
+  .author-role { color: var(--muted); font-size: 0.8rem; font-weight: 300; }
+
+  /* ── FAQ + CONTACT ── */
+  #contact { background: rgba(13,31,60,0.4); }
+
+  .faq-contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .faq-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .faq-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.2s;
+  }
+  .faq-item:hover { border-color: rgba(155,114,207,0.4); }
+
+  .faq-q {
+    padding: 18px 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    user-select: none;
+  }
+
+  .faq-arrow {
+    color: var(--lavender);
+    transition: transform 0.3s;
+    font-size: 0.8rem;
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    font-weight: 300;
+    padding: 0 24px;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding: 0 24px 18px;
+  }
+
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  /* Contact box */
+  .contact-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    backdrop-filter: blur(12px);
+  }
+
+  .contact-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .contact-box p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .contact-options { display: flex; flex-direction: column; gap: 14px; }
+
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .contact-btn:hover { transform: translateY(-2px); }
+
+  .contact-btn.wa {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+
+  .contact-btn.email {
+    background: linear-gradient(135deg, var(--purple), var(--teal));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(107,63,160,0.3);
+  }
+
+  .contact-btn-icon { font-size: 1.4rem; }
+  .contact-btn-text .sub { font-size: 0.75rem; font-weight: 300; opacity: 0.8; display: block; }
+
+  .social-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .social-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--lavender); color: var(--white); background: rgba(155,114,207,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-copy {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--aqua), var(--pink-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.95); }
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes barGrow {
+    from { height: 0 !important; }
+    to { }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .faq-contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .nav-links { display: none; }
+    .hero-inner { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Konsultasi Data ✦</div>
+  <ul class="nav-links">
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#how">Cara Kerja</a></li>
+    <li><a href="#contact" class="nav-cta">Konsultasi Gratis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span></span> Konsultasi Gratis — Via DM Instagram</div>
+
+    <h1>Ubah Data Mentah<br>Menjadi <span class="accent">Keputusan Strategis.</span></h1>
+
+    <p class="hero-sub">
+      Kami membantu mahasiswa, peneliti, dan pelaku bisnis mengolah data secara profesional —
+      mulai dari analisis statistik, Penelitian, riset pasar, hingga visualisasi yang mudah dipahami.
+    </p>
+
+    <div class="hero-btns">
+      <a href="https://www.instagram.com/konsultasi_data?igsh=dms3ZGJ0dW5yMzkw" class="btn-primary">
+        💬 Konsultasi Sekarang
+      </a>
+      <a href="#services" class="btn-secondary">Lihat Layanan →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Tingkat Kepuasan</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1-4 Hari</div>
+        <div class="stat-label">Rata-rata Pengerjaan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Visual -->
+  <div class="hero-visual">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="chart-mockup">
+      <div class="chart-bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+      <div class="chart-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+  <div class="services-header reveal">
+    <span class="section-tag">✦ Layanan Kami</span>
+    <h2>Solusi Data untuk<br>Setiap Kebutuhan</h2>
+    <p class="section-sub">Dari pengolahan data akademik hingga analisis bisnis, kami siap membantu kamu menemukan insight yang berarti.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal" style="--card-accent: linear-gradient(90deg, #6b3fa0, #9b72cf);">
+      <div class="service-icon" style="--icon-bg: rgba(107,63,160,0.25);">📊</div>
+      <h3>Analisis Statistik</h3>
+      <p>Statistik Deskriptif, ANOVA, Regresi Linear/Logistik/Berganda, Log-Linear (2D, 3D, 4D), Chi-Square, Time Series, Biplot, dan berbagai metode statistik inferensial lainnya untuk penelitian yang valid.</p>
+      <div class="service-tags">
+        <span class="tag">Statistik Deskriptif</span>
+        <span class="tag">Regresi</span>
+        <span class="tag">ANOVA</span>
+        <span class="tag">Log-Linear</span>
+        <span class="tag">Chi-Square</span>
+        <span class="tag">Time Series</span>
+        <span class="tag">Biplot</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal" style="--card-accent: linear-gradient(90deg, #0e5f8a, #1a9fc4);">
+      <div class="service-icon" style="--icon-bg: rgba(14,95,138,0.25);">📈</div>
+      <h3>Visualisasi Data</h3>
+      <p>Pembuatan dashboard sederhana (disesuaikan dengan data), visualisasi data informatif guna mempermudah analisis pola dan pengambilan keputusan berbasis data.</p>
+      <div class="service-tags">
+        <span class="tag">Dashboard</span>
+        <span class="tag">Chart</span>
+        <span class="tag">Infografis</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal" style="--card-accent: linear-gradient(90deg, #9b72cf, #c084fc);">
+      <div class="service-icon" style="--icon-bg: rgba(192,132,252,0.15);">💻</div>
+      <h3> Layanan Olah Data</h3>
+      <p>Solusi analisis data komprehensif untuk berbagai kebutuhan riset. Paket layanan mencakup hasil olah data software (SPSS/RStudio/Minitab/lainnya), interpretasi hasil analisis, serta penyusunan dokumen final dalam format MS Word yang rapi dan siap guna.</p>
+      <div class="service-tags">
+        <span class="tag">Penelitian/Riset</span>
+        </div>
+    </div>
+
+    <div class="service-card reveal" style="--card-accent: linear-gradient(90deg, #1a9fc4, #7dd3fc);">
+      <div class="service-icon" style="--icon-bg: rgba(26,159,196,0.2);">📖</div>
+      <h3>Analisis Bisnis</h3>
+      <p>Riset pasar, Perhitungan HPP, Analisis penjualan harian/bulanan/tahunan beserta laporan bisnis berbasis data untuk keputusan yang lebih baik.</p>
+      <div class="service-tags">
+        <span class="tag">Riset Pasar</span>
+        <span class="tag">Pola Tren Penjualan</span>
+        <span class="tag">Forecasting</span>
+      </div>
+    </div>
+  
+ <div class="service-card reveal" style="--card-accent: linear-gradient(90deg, #9b72cf, #c084fc);">
+      <div class="service-icon" style="--icon-bg: rgba(192,132,252,0.15);">📚</div>
+      <h3> Layanan Sitasi Mendeley</h3>
+      <p>Membantu merapikan rujukan karya ilmiah menggunakan Mendeley. Layanan ini mencakup input database referensi, sinkronisasi sitasi dalam teks, hingga penyusunan daftar pustaka otomatis yang akurat dan sesuai dengan format sitasi yang diminta (APA, IEEE, MLA, dll).</p>
+      <div class="service-tags">
+        <span class="tag">Daftar Pustaka</span>
+        </div>
+    </div>
+
+     <div class="service-card reveal" style="--card-accent: linear-gradient(90deg, #1a9fc4, #7dd3fc);">
+      <div class="service-icon" style="--icon-bg: rgba(26,159,196,0.2);">📑</div>
+      <h3>Konversi Jurnal</h3>
+      <p>Mentransformasikan hasil penelitian, skripsi, atau tesis menjadi artikel jurnal yang ringkas, sistematis, dan memenuhi standar kaidah penulisan ilmiah</p>
+      <div class="service-tags">
+        <span class="tag">Penelitian/Riset</span>
+        <span class="tag">Jurnal</span>
+        </div>
+    </div>
+  </div>
+
+  <!-- Software Row -->
+  <div class="software-row reveal">
+    <div class="software-label">Software & Tools yang Digunakan</div>
+    <div class="software-logos">
+      <div class="sw-pill"><div class="sw-dot" style="background:#2196f3;"></div> SPSS</div>
+      <div class="sw-pill"><div class="sw-dot" style="background:#276bbf;"></div> RStudio</div>
+      <div class="sw-pill"><div class="sw-dot" style="background:#f2c811;"></div> Python</div>
+      <div class="sw-pill"><div class="sw-dot" style="background:#21a366;"></div> Excel</div>
+      <div class="sw-pill"><div class="sw-dot" style="background:#e34f26;"></div> Minitab</div>
+      </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section-pad">
+  <div class="reveal">
+    <span class="section-tag">✦ Cara Kami Membantumu</span>
+    <h2>Mulai Langkahmu dengan<br>Konsultasi Tanpa Biaya</h2>
+    <p class="section-sub">Proses yang transparan, sederhana, dan berorientasi pada hasil terbaik untukmu.</p>
+  </div>
+
+  <div class="steps-wrapper">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Konsultasi <span class="free-badge">GRATIS</span></h3>
+        <p>Ceritakan kebutuhan datamu via DM Instagram — santai, tanpa tekanan, tanpa biaya. Kami akan memahami gambaran besar data dan tujuan analisis yang ingin kamu capai.</p>
+        <a href="https://www.instagram.com/konsultasi_data?igsh=dms3ZGJ0dW5yMzkw" class="step-cta">Mulai Konsultasi Sekarang →</a>
+      </div>
+    </div>
+
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Identifikasi & Solusi Masalah</h3>
+        <p>Kami memberikan masukan awal dan menjelaskan metode statistik yang paling tepat untuk kasusmu. Kamu akan mendapat gambaran jelas tentang pendekatan analisis dan hasil yang bisa diharapkan.</p>
+      </div>
+    </div>
+
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Kesepakatan & Penawaran</h3>
+        <p>Jika kamu merasa solusi kami cocok, baru kita bahas detail harga, estimasi durasi pengerjaan, dan jumlah revisi yang disepakati. Transparan dari awal.</p>
+      </div>
+    </div>
+
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Proses Olah Data & Penyerahan</h3>
+        <p>Data diproses secara profesional menggunakan software terpilih. Hasil akhir diserahkan dalam format yang mudah dipahami, lengkap dengan interpretasi dan penjelasan yang bisa kamu gunakan langsung.</p>
+        <a href="https://www.instagram.com/konsultasi_data?igsh=dms3ZGJ0dW5yMzkw" class="step-cta">Mulai Konsultasi Sekarang →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + CONTACT -->
+<section id="contact" class="section-pad">
+  <div class="reveal">
+    <span class="section-tag">✦ FAQ & Kontak</span>
+    <h2>Pertanyaan & Cara Menghubungi Kami</h2>
+    <p class="section-sub">Ada yang ingin kamu tanyakan? Temukan jawabannya di sini atau hubungi Admin @konsultasi_data.</p>
+  </div>
+
+  <div class="faq-contact-grid">
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Berapa lama waktu pengerjaannya?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Tergantung kompleksitas data dan metode analisis yang digunakan. Rata-rata pengerjaan 1–4 hari kerja. Untuk proyek yang lebih besar, estimasi akan dijelaskan saat sesi konsultasi.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apakah bisa revisi setelah hasil selesai?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Ya, kami menyediakan revisi sesuai jumlah yang disepakati di awal (biasanya 0–3 kali revisi).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Software apa yang digunakan?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Kami menggunakan SPSS, RStudio, Python, Excel dan Minitab.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Konsultasinya gratis, apa ada syaratnya?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Tidak ada syarat apapun! Konsultasi 100% gratis. Kami akan memahami kebutuhanmu dan memberikan gambaran solusi tanpa kewajiban untuk menggunakan layanan kami.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apakah data saya aman dan terjaga kerahasiaannya?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Kerahasiaan data klien adalah komitmen utama kami. Semua data yang diberikan hanya digunakan untuk keperluan analisis dan tidak akan dibagikan kepada pihak manapun.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bagaimana cara pembayarannya?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">Pembayaran dilakukan melalui transfer bank atau dompet digital (GoPay, OVO, Dana). Sistem pembayaran fleksibel: bisa DP dahulu atau full di akhir setelah projek selesai dikerjakan (sesuai kesepakatan).</div>
+      </div>
+    </div>
+
+    <div class="contact-box reveal">
+      <h3>Hubungi Kami Sekarang</h3>
+      <p>Siap membantu! Pilih cara yang paling nyaman untukmu.</p>
+
+      <div class="contact-options">
+    <a href="https://www.instagram.com/konsultasi_data?igsh=dms3ZGJ0dW5yMzkw" class="contact-btn ig" target="_blank" style="text-decoration: none;">
+      
+      <div class="contact-btn-icon" style="display: inline-block; vertical-align: middle; margin-right: 10px;">
+        <span>💬</span>
+      </div>
+
+      <div class="contact-btn-text" style="display: inline-block; vertical-align: middle;">
+        <span class="main-text" style="color: #ffffff !important; font-weight: 600; display: block; font-size: 1.1rem;">
+          Instagram — DM Langsung
+        </span>
+        
+        <span class="sub" style="color: #cccccc !important; font-size: 0.85rem; display: block;">
+          Respons cepat · Konsultasi gratis tersedia
+        </span>
+          </div>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Konsultasi Data ✦</div>
+  <div class="footer-copy">© 2025 Konsultasi Data. Semua hak dilindungi.</div>
+  <div class="footer-copy">Data bermakna. Keputusan lebih baik.</div>
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Stagger children
+        const children = e.target.querySelectorAll('.reveal');
+        children.forEach((c, i) => {
+          setTimeout(() => c.classList.add('visible'), i * 100);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
